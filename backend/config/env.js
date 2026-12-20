@@ -2,6 +2,11 @@ const dotenv = require('dotenv');
 const path = require('path');
 
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
+console.log('Environment check:', {
+  nodeEnv: process.env.NODE_ENV,
+  mongoUriExists: Boolean(process.env.MONGODB_URI),
+  mongoUriStartsWithAtlas: process.env.MONGODB_URI?.startsWith('mongodb+srv://'),
+});
 
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
